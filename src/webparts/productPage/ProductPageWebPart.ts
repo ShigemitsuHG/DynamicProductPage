@@ -22,6 +22,7 @@ export interface IProductPageWebPartProps {
   fields: string;
   initialProductCode: string;
   showProductName: boolean;
+  textTakeout: string;
   showProductDesc: boolean;
   showFeatures: boolean;
   showMaker_voice: boolean;
@@ -84,6 +85,7 @@ export default class ProductPageWebPart extends BaseClientSideWebPart<IProductPa
         userDisplayName: this.context.pageContext.user.displayName,
         initialProductCode: this.properties.initialProductCode,
         showProductName: this.properties.showProductName,
+        textTakeout: this.properties.textTakeout,
         showProductDesc: this.properties.showProductDesc,
         showFeatures: this.properties.showFeatures,
         showMaker_voice: this.properties.showMaker_voice,
@@ -127,6 +129,7 @@ export default class ProductPageWebPart extends BaseClientSideWebPart<IProductPa
     }
     if (this.properties.showProductName === undefined) {this.properties.showProductName = true}
     if (this.properties.showProductDesc === undefined) {this.properties.showProductDesc = false}
+    if (this.properties.textTakeout === undefined) {this.properties.textTakeout = '※テイクアウト不可'}
     if (this.properties.showFeatures === undefined) {this.properties.showFeatures = true}
     if (this.properties.showMaker_voice === undefined) {this.properties.showMaker_voice = true}
     if (this.properties.textMaker_voice === undefined) {this.properties.textMaker_voice ="製造者の声"}
@@ -239,24 +242,33 @@ export default class ProductPageWebPart extends BaseClientSideWebPart<IProductPa
               groupName: '表示項目の設定',
               groupFields: [
                 PropertyPaneCheckbox('showProductName', {text: '商品名'}),
+                PropertyPaneTextField('textTakeout', {label: 'テイクアウト不可の表示名',
+                                                      placeholder: '※テイクアウト不可',
+                                                      description:'空白で非表示'}),
                 PropertyPaneCheckbox('showCallName', { text: 'コール名(スタッフ間呼称)'}),
                 PropertyPaneCheckbox('showProductDesc', {text: '商品説明*'}),
                 PropertyPaneCheckbox('showFeatures', {text: '商品特徴*'}),
                 PropertyPaneCheckbox('showMaker_voice', {text: '製造者の声*'}),
-                PropertyPaneTextField('textMaker_voice', {placeholder: '製造者の声'}),
+                PropertyPaneTextField('textMaker_voice', {label:'製造者の声の項目の表示名',
+                                                          placeholder: '製造者の声',
+                                                          description:'必要に応じて変更'}),
                 PropertyPaneCheckbox('showPrice', {text: '価格*'}),
                 PropertyPaneCheckbox('showShops', {text: '取扱店舗*'}),
                 PropertyPaneCheckbox('showExDate', {text: '消費期限*'}),
                 PropertyPaneCheckbox('showAllergy', {text: '特定原材料'}),
                 PropertyPaneCheckbox('showAlcohol', {text: 'アルコール含有量'}),
                 PropertyPaneCheckbox('showAlcoholName', {text: '洋酒の種類'}),
-                PropertyPaneTextField('textAlcohol', {placeholder: 'アルコール'}),
+                PropertyPaneTextField('textAlcohol', {label:'洋酒の種類の項目の表示名',
+                                                      placeholder: '洋酒の種類',
+                                                      description:'必要に応じて変更'}),
                 PropertyPaneCheckbox('showStorage_type', {text: '保存方法*'}),
                 PropertyPaneCheckbox('showPicture', {text: '画像'}),
                 PropertyPaneCheckbox('showPicture2', {text: 'その他画像'}),
                 PropertyPaneCheckbox('showCakeCut', {text: 'ケーキカットのコツ*'}),
                 PropertyPaneCheckbox('showTopping', {text: 'トッピング*'}),
-                PropertyPaneTextField('textTopping', {placeholder: 'トッピングの仕方'}),
+                PropertyPaneTextField('textTopping', {label:'トッピングの仕方の項目の表示名', 
+                                                      placeholder: 'トッピングの仕方',
+                                                      description:'必要に応じて変更'}),
                 PropertyPaneCheckbox('showMovies', {text: 'その他動画'}),
                 PropertyPaneCheckbox('showRemoved', {text: '抜ける食材'}),
                 PropertyPaneCheckbox('showShiage', {text: '仕上げ'}),

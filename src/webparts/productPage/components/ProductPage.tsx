@@ -62,6 +62,7 @@ export interface IProduct {
   ProductDesc: string;
   CallName: string;
   showPicture2: boolean;
+  IsNoTakeout:boolean;
   PicturesId: number[]; // その他画像のIDリスト
   NewProduct: boolean; // 新商品かどうかのフラグ
   showMovie2: boolean; //追加の動画を再生するか
@@ -168,7 +169,7 @@ export default class ProductPage extends React.Component<IProductPageProps , IPr
       <div className={styles.container} style={{ width: "100%"}}>
         <div style={{ display: "flex"}}>
           <div style={{ width: this.props.showMaterials? "50%":"100%" ,paddingRight:"30px"}}>
-            <h2 style={{fontSize:"24px",fontWeight: "bold"}}>
+            <h2 style={{fontSize:"24px",fontWeight: "bold",marginBottom: "0px",whiteSpace: "nowrap"}}>
               {
                 this.state.product?.NewProduct ? (
                   <span style={{ color: "rgb(232, 17, 35)" }}>NEW</span>
@@ -180,58 +181,73 @@ export default class ProductPage extends React.Component<IProductPageProps , IPr
                 )
               }
             </h2>
-            {this.props.showCallName && (
-              <h2 style={{ fontSize: "20px", fontWeight: "bold" }}>
-                {this.state.product?.CallName ?? "呼び名"}
-              </h2>
+            <div style={{fontSize:"16px",fontWeight: "normal", margin: "0px"}}>
+              {
+                this.state.product?.IsNoTakeout && (
+                  <span style={{ color: "rgb(232, 17, 35)" }}>
+                    {this.props.textTakeout}
+                  </span>
+                )
+              }
+            </div>
+            {this.props.showCallName && this.state.product?.CallName && (
+              <>
+                <h2 className={styles.baseHeader}>
+                    コール名：
+                </h2>
+                <pre className={styles.baseMain}>
+                  {this.state.product.CallName}
+                </pre>
+              </>
+
             )}
             {this.props.showProductDesc && this.state.product?.ProductDesc && (
               <>
-                <h2 style={{ fontSize: "18px", fontWeight: "bold" }}>
+                <h2 className={styles.baseHeader}>
                     {this.state.product?.ProductDescTitle ?? "商品説明"}：
                 </h2>
-                <pre style= {{ fontSize: "18px",fontWeight: "normal", whiteSpace: "pre-line" }}>
+                <pre className={styles.baseMain}>
                   {this.state.product?.ProductDesc}
                 </pre>
               </>
             )}            
             {this.props.showFeatures && this.state.product?.Features && (
               <>
-                <h2 style={{fontSize: "18px", fontWeight: "bold" }}>
+                <h2 className={styles.baseHeader}>
                   商品特徴：
                 </h2>
-                <pre style={{fontSize: "18px",fontWeight: "normal",whiteSpace: "pre-line" }}>
+                <pre className={styles.baseMain}>
                   {this.state.product?.Features}
                 </pre>
               </>
             )}
             {this.props.showMaker_voice && this.state.product?.Maker_voice && (
               <>
-                <h2 style={{ fontSize: "18px", fontWeight: "bold" }}>
+                <h2 className={styles.baseHeader}>
                   {this.props.textMaker_voice}：
                 </h2>
-                <pre style={{ fontSize: "18px", whiteSpace: "pre-line" }}>
+                <pre className={styles.baseMain}>
                   {this.state.product?.Maker_voice}
                 </pre>
               </>
             )}
             {this.props.showPrice && this.state.product?.Price &&(
               <>
-                <h2 style={{fontSize:"18px",fontWeight: "bold"}}>
+                <h2 className={styles.baseHeader}>
                   価格(税込)：
                 </h2>
 
-                <pre style={{ fontSize: "18px", fontWeight: "normal", whiteSpace: "pre-line" }}>
+                <pre className={styles.baseMain}>
                   {this.state.product?.Price}
                 </pre>
               </>
             )}
             {this.props.showShops && this.state.product?.Shops &&(
               <>
-                <h2 style={{fontSize:"18px",fontWeight: "bold"}}>
+                <h2 className={styles.baseHeader}>
                   取扱店舗：
                 </h2>
-                <pre style={{ fontSize: "18px", fontWeight: "normal", whiteSpace: "pre-line" }}>
+                <pre style={{ fontSize: "18px", fontWeight: "normal", whiteSpace: "pre-line" ,margin:"0px"}}>
                   {this.state.product?.Shops}
                 </pre>
                 {/* <h2>
@@ -246,10 +262,10 @@ export default class ProductPage extends React.Component<IProductPageProps , IPr
             )}
             {this.props.showExDate && this.state.product?.ExDate && (
               <>
-                <h2 style={{fontSize:"18px",fontWeight: "bold"}}>
+                <h2 className={styles.baseHeader}>
                   消費期限：
                 </h2>
-                <pre style={{ fontSize: "18px", fontWeight: "normal", whiteSpace: "pre-line" }}>
+                <pre className={styles.baseMain}>
                   {this.state.product?.ExDate}
                 </pre>
                 {/* <h2>
@@ -264,12 +280,12 @@ export default class ProductPage extends React.Component<IProductPageProps , IPr
             )}
             {this.props.showAllergy && (
               <>
-                <h2 style={{fontSize:"18px",fontWeight: "bold"}}>
+                <h2 className={styles.baseHeader}>
                   特定原材料等29品目：
                   {/* <pre style={{ fontSize: "18px", fontWeight: "normal", whiteSpace: "pre-line"}}>
                     {this.state.product?.Allergy}
                   </pre> */}
-                 <pre style={{ fontSize: "18px", fontWeight: "normal", whiteSpace: "pre-line"}}>
+                 <pre className={styles.baseMain}>
                     {this.state.product?.AllergyList?.join("・")}
                   </pre>
                 </h2>
@@ -277,27 +293,25 @@ export default class ProductPage extends React.Component<IProductPageProps , IPr
             )}
             {this.props.showAlcohol && (
               <>
-                <h2>
-                  <span style={{ fontSize: "18px", fontWeight: "bold" }}>
+                <h2 className={styles.baseHeader}>
+                  <span>
                     アルコール含有量
                   </span>
                   <span style={{ fontSize: "12px", fontWeight: "nomal",marginLeft: "8px"}}>
                     (洋酒を強く感じる度合い)
                   </span>
-                  <span style={{ fontSize: "18px", fontWeight: "bold" }}>
-                    ：
-                  </span>
+                  <span>：</span>
                 </h2>
-                <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                <div style={{ display: "flex", alignItems: "flex-end", gap: "10px",marginTop:"10px" }}>
                   {alcoholImage ? (
                     <>
-                      <img src={alcoholImage} style={{ width: "120px", marginBottom: "10px" }} />
-                      <span style={{ fontSize: "14px" }}>
+                      <img src={alcoholImage} style={{ width: "120px",display: "block"}} />
+                      <span style={{ fontSize: "14px", lineHeight: 1, whiteSpace: "nowrap"}}>
                         洋酒の種類 : {this.state.product?.Alcohol}
                       </span>
                     </>
                   ) : (
-                    <span style={{ fontSize: "18px", fontWeight: "normal" }}>
+                    <span className={styles.baseMain}>
                       不使用
                     </span>
                   )}
@@ -306,9 +320,9 @@ export default class ProductPage extends React.Component<IProductPageProps , IPr
             )}
             {this.props.showAlcoholName && (
               <>
-                <h2 style={{fontSize:"18px",fontWeight: "bold"}}>
+                <h2 className={styles.baseHeader}>
                   {this.props.textAlcohol ?? "洋酒の種類"}：
-                 <pre style={{ fontSize: "18px", fontWeight: "normal", whiteSpace: "pre-line"}}>
+                 <pre className={styles.baseMain}>
                     {this.state.product?.Alcohol}
                   </pre>
                 </h2>
@@ -316,10 +330,10 @@ export default class ProductPage extends React.Component<IProductPageProps , IPr
             )}
             {this.props.showStorage_type && this.state.product?.Storage_type &&  (
               <>
-                <h2 style={{fontSize:"18px",fontWeight: "bold"}}>
+                <h2 className={styles.baseHeader}>
                   保存方法：
                 </h2>
-                <pre style={{ fontSize: "18px", fontWeight: "normal", whiteSpace: "pre-line" }}>
+                <pre className={styles.baseMain}>
                   {this.state.product?.Storage_type}
                 </pre>
                 {/* <h2>
@@ -365,15 +379,14 @@ export default class ProductPage extends React.Component<IProductPageProps , IPr
               <>
                 {/* <h2 style={{fontSize:"18px",fontWeight: "bold"}}>
                   ケーキカットのコツ：
-                  <pre style={{ fontSize: "18px", fontWeight: "normal", whiteSpace: "pre-line"}}>
+                  <pre className={styles.baseMain}>
                     {this.state.product?.CakeCut}
                   </pre>
                 </h2> */}
-                  <h2 style={{ fontSize: "18px", fontWeight: "bold" }}>
+                  <h2 className={styles.baseHeader}>
                     ケーキカットのコツ：
                   </h2>
-                  <div
-                    style={{ fontSize: "18px", fontWeight: "normal" }}
+                  <div className={styles.baseMain}
                     dangerouslySetInnerHTML={{
                       __html: this.state.product?.CakeCut || ""
                     }}
@@ -382,7 +395,7 @@ export default class ProductPage extends React.Component<IProductPageProps , IPr
             )}
             {this.props.showTopping && this.state.product?.Toping && (
               <>
-                <h2 style={{fontSize:"18px",fontWeight: "bold"}}>
+                <h2 className={styles.baseHeader}>
                   {this.props.textTopping ?? "トッピングの仕方"}：
                   {console.log("VideoURL:"+this.state.product?.Toping)}
                   {this.state.product?.Toping && (
@@ -412,20 +425,20 @@ export default class ProductPage extends React.Component<IProductPageProps , IPr
             )}
             {this.props.showRemoved && (
               <>
-                <h2 style={{fontSize:"18px",fontWeight: "bold"}}>
+                <h2 className={styles.baseHeader}>
                   抜ける食材：
                 </h2>
-                <pre style={{ fontSize: "18px", fontWeight: "normal", whiteSpace: "pre-line" }}>
+                <pre className={styles.baseMain}>
                   {this.state.product?.Removed}
                 </pre>
               </>
             )}
             {this.props.showRemoved && (
               <>
-                <h2 style={{fontSize:"18px",fontWeight: "bold"}}>
+                <h2 className={styles.baseHeader}>
                   仕上げ：
                 </h2>
-                <pre style={{ fontSize: "18px", fontWeight: "normal", whiteSpace: "pre-line" }}>
+                <pre className={styles.baseMain}>
                   {this.state.product?.Shiage}
                 </pre>
               </>
@@ -434,11 +447,11 @@ export default class ProductPage extends React.Component<IProductPageProps , IPr
               <>
                 {/* <h2 style={{fontSize:"18px",fontWeight: "bold"}}>
                   よくある質問：
-                  <pre style={{ fontSize: "18px", fontWeight: "normal", whiteSpace: "pre-line"}}>
+                  <pre className={styles.baseMain}>
                     {this.state.product?.Question}
                   </pre>
                 </h2> */}
-                <h2 style={{ fontSize: "18px", fontWeight: "bold" }}>
+                <h2 className={styles.baseHeader}>
                   よくある質問：
                 </h2>
 
@@ -448,14 +461,7 @@ export default class ProductPage extends React.Component<IProductPageProps , IPr
                       Q{index + 1}. {faq.Question}
                     </div>
 
-                    <pre
-                      style={{
-                        fontSize: "18px",
-                        fontWeight: "normal",
-                        whiteSpace: "pre-line",
-                        marginLeft: "20px"
-                      }}
-                    >
+                    <pre className={styles.baseMain} style={{marginLeft: "20px"}}>
                       {faq.Answer}
                     </pre>
                   </div>
@@ -464,9 +470,9 @@ export default class ProductPage extends React.Component<IProductPageProps , IPr
             )}
             {this.props.showPoint && this.state.product?.Point && (
               <>
-                <h2 style={{fontSize:"18px",fontWeight: "bold"}}>
+                <h2 className={styles.baseHeader}>
                   Point：
-                  <pre style={{ fontSize: "18px", fontWeight: "normal", whiteSpace: "pre-line"}}>
+                  <pre className={styles.baseMain}>
                     {this.state.product?.Point}
                   </pre>
                 </h2>
@@ -476,7 +482,7 @@ export default class ProductPage extends React.Component<IProductPageProps , IPr
           <div style={{ width: this.props.showMaterials? "50%":"0%" }}>
             {this.props.showMaterials && (
               <>
-                <h2 style={{fontSize:"20px",fontWeight: "bold"}}>
+                <h2 className={styles.baseHeader}>
                   原材料リスト
                 </h2>
                 {/* ✅ 見出し */}
@@ -529,7 +535,7 @@ export default class ProductPage extends React.Component<IProductPageProps , IPr
         <div>
             {this.props.showGlossary && (
               <>
-                <h2 style={{fontSize:"20px",fontWeight: "bold"}}>
+                <h2 className={styles.baseHeader}>
                   用語解説・材料特徴について
                 </h2>
                 <ul style={{ listStyle: "none", padding: 0,  paddingLeft: "10px" }}>

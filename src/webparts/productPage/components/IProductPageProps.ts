@@ -7,6 +7,7 @@ export interface IProductPageProps {
   userDisplayName: string;
   initialProductCode: string;
   showProductName: boolean;
+  textTakeout: string;
   showProductDesc: boolean;
   showFeatures: boolean;
   showMaker_voice: boolean;
