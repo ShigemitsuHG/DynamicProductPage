@@ -192,12 +192,14 @@ export default class ProductPage extends React.Component<IProductPageProps , IPr
             </div>
             {this.props.showCallName && this.state.product?.CallName && (
               <>
-                <h2 className={styles.baseHeader}>
+                {/* <h2 className={styles.baseHeader}>
                     コール名：
                 </h2>
                 <pre className={styles.baseMain}>
                   {this.state.product.CallName}
-                </pre>
+                </pre> */}
+                <span className={styles.baseHeader}>コール名：</span>
+                <span className={styles.baseMain}>{this.state.product.CallName}</span>
               </>
 
             )}
